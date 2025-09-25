@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>تواصل معنا</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <h1 class="brand">متجر احمد وليد التجريبي</h1>
+      <nav>
+        <button id="dark-toggle" title="وضع ليلي" class="btn outline" style="margin-left:8px">🌙</button>
+        <div style="display:inline-block;margin-left:8px">❤️ <span id="wish-count">0</span></div>
+    
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html">المنتجات</a>
+        <a href="cart.html">السلة (<span id="cart-count">0</span>)</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>تواصل معنا</h2>
+    <form id="contact-form" class="contact-form" novalidate>
+      <label>الاسم
+        <input type="text" id="name" required>
+      </label>
+      <label>الإيميل
+        <input type="email" id="email" required>
+      </label>
+      <label>الرسالة
+        <textarea id="message" rows="5" required></textarea>
+      </label>
+      <button class="btn" type="submit">إرسال</button>
+      <p id="contact-result" class="muted"></p>
+    </form>
+  </main>
+
+  <footer class="footer container">
+    <p>© 2025 متجر احمد وليد التجريبي</p>
+  </footer>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  const res = document.getElementById('contact-result');
+  if(!name || !email || !msg){ res.textContent='كل الحقول مطلوبة.'; return; }
+  if(!email.includes('@')){ res.textContent='الإيميل غير صحيح.'; return; }
+  res.textContent = 'تم الإرسال — شكرًا لتواصلك معنا!';
+  this.reset();
+});
+</script>
+
+  <div id="toast-container" aria-live="polite" style="position:fixed;top:20px;left:20px;z-index:9999"></div>
+<script src="js/main_interactive.js"></script>
+</body>
+</html>
